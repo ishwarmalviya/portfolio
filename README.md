@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal site. HTML, CSS and a bit of JavaScript. No build step.
+Personal site. HTML, CSS and JavaScript. Stars, scrolling skill rows, and section fades. No build step.
 
 Open `index.html`, or run:
 

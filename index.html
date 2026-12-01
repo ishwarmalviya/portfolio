@@ -1,173 +1,232 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Ishwar Malviya | Full-Stack Developer</title>
+    <title>Ishwar Malviya | Portfolio</title>
     <meta
       name="description"
-      content="Ishwar Malviya, MCA student at NIT Agartala. Java, Spring Boot, React, and LLM applications."
+      content="Ishwar Malviya, MCA student at NIT Agartala. Full-stack developer working with Java, Spring Boot, React, and LLMs."
     />
-    <meta name="theme-color" content="#0c0c0c" />
+    <meta name="theme-color" content="#070b16" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;600&family=Open+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&family=Syne:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <a class="skip" href="#projects">Skip to projects</a>
-    <header class="top">
-      <a class="mark" href="#top" aria-label="Ishwar Malviya, home">
-        <svg viewBox="0 0 64 64" aria-hidden="true">
-          <polygon points="18,8 34,17 34,35 18,44 2,35 2,17" />
-          <polygon points="32,20 48,29 48,47 32,56 16,47 16,29" />
-        </svg>
-      </a>
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div class="glow" aria-hidden="true"></div>
+    <div class="progress" aria-hidden="true"><span></span></div>
+    <a class="skip" href="#about">Skip to about</a>
+
+    <header class="nav">
+      <a class="brand" href="#top"><span>IM</span> Ishwar.</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="sr-only">Menu</span>
+        <i></i><i></i>
+      </button>
+      <nav id="menu" class="menu">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+        <a class="chip" href="resume.pdf" download>Resume</a>
+        <button class="theme" type="button" aria-label="Toggle theme">☀</button>
+      </nav>
     </header>
 
     <main id="top">
-      <section class="home">
-        <div class="wrap home-grid">
-          <h1>
-            <span>I'm Ishwar.FullStackDev()</span>
-            <span>I build apps, then put a model in them.</span>
-          </h1>
-          <div class="shapes" aria-hidden="true">
-            <svg class="gem gem-pink" viewBox="0 0 200 200" fill="none">
-              <polygon points="100,12 168,48 168,128 100,188 32,128 32,48" />
-              <polyline points="100,12 100,188" />
-              <polyline points="32,48 168,128" />
-              <polyline points="168,48 32,128" />
-              <polyline points="32,48 100,100 168,48" />
-              <polyline points="32,128 100,100 168,128" />
-            </svg>
-            <svg class="gem gem-teal" viewBox="0 0 200 200" fill="none">
-              <polygon points="100,16 160,52 160,132 100,184 40,132 40,52" />
-              <polyline points="100,16 100,184" />
-              <polyline points="40,52 160,132" />
-              <polyline points="160,52 40,132" />
-            </svg>
-            <svg class="gem gem-gold" viewBox="0 0 200 200" fill="none">
-              <polygon points="100,22 150,58 150,126 100,178 50,126 50,58" />
-              <polyline points="100,22 100,178" />
-              <polyline points="50,58 150,126" />
-              <polyline points="150,58 50,126" />
-            </svg>
-          </div>
+      <section class="hero">
+        <p class="pill rise"><span class="dot"></span> Available for opportunities</p>
+        <h1 class="name">
+          <span class="line" data-split>ISHWAR</span>
+          <span class="line" data-split>MALVIYA</span>
+        </h1>
+        <p class="role rise">&lt;Full Stack Developer/&gt;</p>
+        <p class="lead rise">
+          MCA student at NIT Agartala. I build Java and React apps, and I use RAG and agents when the product needs them.
+        </p>
+        <div class="hero-actions rise">
+          <a class="btn solid" href="#contact">Hire Me</a>
+          <a class="btn ghost" href="resume.pdf" download>Download Resume</a>
         </div>
-      </section>
-
-      <section class="quote" aria-label="Line I work by">
-        <p><span class="slash"></span>“BUILD THE PRODUCT<br />THEN TEACH IT”</p>
-      </section>
-
-      <section id="projects" class="band projects">
-        <div class="wrap">
-          <h2 class="sec-head">projects</h2>
-          <ul class="cards">
-            <li>
-              <article>
-                <h3>CodeSim</h3>
-                <p>
-                  Coding interview app. You write and run code in the browser, and the review looks up the question material with RAG, LangChain and the OpenAI API. Spring Boot, Spring Security, PostgreSQL, Docker.
-                </p>
-                <a href="https://github.com/ishwarmalviya/CodeSim" target="_blank" rel="noreferrer">View source</a>
-              </article>
-              <div class="reveler" aria-hidden="true"></div>
-            </li>
-            <li>
-              <article>
-                <h3>AI shopping platform</h3>
-                <p>
-                  Store with search, cart, orders, login and an admin dashboard. A shopping agent takes a normal sentence, returns a JSON action, and the backend checks it before anything changes. Elasticsearch fuzzy search and a hybrid KNN recommendation path.
-                </p>
-                <p class="stack">Java, Python, Spring Boot, React, PostgreSQL, Elasticsearch, Docker</p>
-              </article>
-              <div class="reveler" aria-hidden="true"></div>
-            </li>
-          </ul>
+        <div class="socials rise">
+          <a href="https://github.com/ishwarmalviya" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/ishwar-malviya-4b88b2324" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="mailto:malviyaishwar682@gmail.com">Email</a>
         </div>
+        <a class="cue" href="#about" aria-label="Scroll down"><span></span></a>
       </section>
 
-      <section id="experience" class="band experience">
-        <div class="wrap">
-          <h2 class="sec-head">experience</h2>
-          <div class="prose">
-            <p>Two internships, both finished. Still in MCA until 2027.</p>
-            <article>
-              <h3>Software Development Intern</h3>
-              <p class="meta">National Informatics Centre, Agartala · May 2026 – July 2026</p>
-              <p>Worked on the Land Allotment Application. Form validation, API integration and secure workflows, with frontend, backend and database teammates.</p>
-              <a href="https://drive.google.com/file/d/10gqs5NLYQMJGCfVumrX6dyLjfI_GiafY/view?usp=sharing" target="_blank" rel="noreferrer">Certificate</a>
-            </article>
-            <article>
-              <h3>Cybersecurity Intern</h3>
-              <p class="meta">C-DAC, Noida · Apr 2025 – May 2025</p>
-              <p>Completed a virtual internship on the Cyber Gyan Project. Penetration testing, reconnaissance and vulnerability identification in controlled environments.</p>
-              <a href="https://drive.google.com/file/d/1QsBuQPPurzXoQyveLcCwds9_W01BPOSN/view?usp=sharing" target="_blank" rel="noreferrer">Certificate</a>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="about" class="band about">
-        <div class="wrap about-grid">
-          <div>
-            <h2 class="sec-head">about</h2>
-            <div class="prose">
-              <p>MCA student at NIT Agartala. I write Java and React apps, and I use RAG and agents when the product needs them.</p>
-              <p>Hand-built backends with Spring Boot, Spring Security and PostgreSQL. Comfortable with Docker, Linux and Git.</p>
-              <p>Current CGPA 8.24. B.Sc. Computer Science from Royal Institute of Management and Advanced Studies, Ratlam, CGPA 7.73. SIH internal hackathon, top 45 teams. 400+ LeetCode problems.</p>
-            </div>
-            <h3 class="subhead">skills</h3>
-            <ul class="skill-list">
-              <li>Java, Python</li>
-              <li>React, HTML, CSS, JavaScript</li>
-              <li>Spring Boot, Spring Security, REST</li>
-              <li>LLMs, RAG, LangChain, OpenAI API</li>
-              <li>PostgreSQL, MySQL, Elasticsearch</li>
-              <li>Docker, Linux, Git, n8n</li>
-            </ul>
-            <p class="certs">
-              <a href="https://drive.google.com/file/d/1PN9qnLwVi_6-55h6MYwJL9nnFI7RRhTS/view?usp=sharing" target="_blank" rel="noreferrer">Core Java, Rites Academy</a>
-              <a href="https://drive.google.com/file/d/15JGBsqHpC-Rm_4dhXQ_Bv3FaraPlByiF/view?usp=drivesdk" target="_blank" rel="noreferrer">Python Essentials 2, Cisco</a>
-            </p>
-            <a class="btn-box" href="resume.pdf" download>Curriculum Vitae (PDF)</a>
-          </div>
-          <figure class="portrait">
+      <section id="about" class="section">
+        <p class="kicker reveal">About me</p>
+        <div class="about-grid">
+          <figure class="photo reveal">
             <img src="photo.jpg" alt="Ishwar Malviya" width="1024" height="909" />
+            <figcaption><span></span> NIT Agartala</figcaption>
           </figure>
+          <div>
+            <h2 class="reveal">Building full-stack apps, with a model when it helps</h2>
+            <p class="reveal">
+              I'm in the MCA program at NIT Agartala, current CGPA 8.24. Most of what I ship is Java and React, with Spring Boot on the API side.
+            </p>
+            <p class="reveal">
+              At NIC I worked on the Land Allotment Application: form validation, API integration and secure workflows. Before that I finished a short cybersecurity internship at C-DAC, in a controlled lab.
+            </p>
+            <div class="info-cards">
+              <article class="reveal">
+                <strong>Full stack</strong>
+                <span>Java, Spring Boot, React, PostgreSQL</span>
+              </article>
+              <article class="reveal">
+                <strong>AI</strong>
+                <span>RAG, LangChain, OpenAI API, agents</span>
+              </article>
+              <article class="reveal">
+                <strong>Looking for</strong>
+                <span>Internships and software roles</span>
+              </article>
+            </div>
+          </div>
         </div>
       </section>
 
-      <footer id="contact" class="band contact">
-        <div class="wrap">
-          <h2 class="sec-head">contact</h2>
-          <div class="prose">
-            <p>
-              Open to internships and software roles.
-              <a href="mailto:malviyaishwar682@gmail.com">malviyaishwar682@gmail.com</a>,
-              <a href="tel:+918458801654">+91 84588 01654</a>,
-              <a href="https://www.linkedin.com/in/ishwar-malviya-4b88b2324" target="_blank" rel="noreferrer">LinkedIn</a>
-              or
-              <a href="https://github.com/ishwarmalviya" target="_blank" rel="noreferrer">GitHub</a>.
-            </p>
+      <section id="skills" class="section">
+        <p class="kicker reveal">What I know</p>
+        <h2 class="grad reveal">Skills &amp; Expertise</h2>
+        <p class="sub reveal">From class, the internships, and the projects below.</p>
+        <div class="marquee" data-speed="32">
+          <div class="track">
+            <span>Java</span><span>Python</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>React</span>
+            <span>Java</span><span>Python</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>React</span>
           </div>
-          <form class="contact-form">
-            <label>Name <input name="name" type="text" autocomplete="name" required maxlength="80" /></label>
-            <label>Email <input name="email" type="email" autocomplete="email" required maxlength="120" /></label>
-            <label>Message <textarea name="message" rows="4" required maxlength="2000"></textarea></label>
-            <button type="submit">Open in email</button>
+        </div>
+        <div class="marquee reverse" data-speed="38">
+          <div class="track">
+            <span>Spring Boot</span><span>Spring Security</span><span>REST APIs</span><span>PostgreSQL</span><span>MySQL</span><span>Elasticsearch</span>
+            <span>Spring Boot</span><span>Spring Security</span><span>REST APIs</span><span>PostgreSQL</span><span>MySQL</span><span>Elasticsearch</span>
+          </div>
+        </div>
+        <div class="marquee" data-speed="36">
+          <div class="track">
+            <span>LLMs</span><span>RAG</span><span>LangChain</span><span>Docker</span><span>Linux</span><span>Git</span><span>n8n</span>
+            <span>LLMs</span><span>RAG</span><span>LangChain</span><span>Docker</span><span>Linux</span><span>Git</span><span>n8n</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="section">
+        <p class="kicker reveal">Experience</p>
+        <h2 class="reveal">Where I have worked</h2>
+        <ol class="timeline">
+          <li class="reveal">
+            <h3>Software Development Intern</h3>
+            <p class="org">National Informatics Centre, Agartala</p>
+            <p class="when">May 2026 – July 2026</p>
+            <p>Worked on the Land Allotment Application. Implemented form validation, API integration and secure workflows with frontend, backend and database teammates.</p>
+            <a href="https://drive.google.com/file/d/10gqs5NLYQMJGCfVumrX6dyLjfI_GiafY/view?usp=sharing" target="_blank" rel="noreferrer">Certificate</a>
+          </li>
+          <li class="reveal">
+            <h3>Cybersecurity Intern</h3>
+            <p class="org">C-DAC, Noida</p>
+            <p class="when">Apr 2025 – May 2025</p>
+            <p>Completed a virtual internship on the Cyber Gyan Project. Penetration testing, reconnaissance and vulnerability identification in controlled environments.</p>
+            <a href="https://drive.google.com/file/d/1QsBuQPPurzXoQyveLcCwds9_W01BPOSN/view?usp=sharing" target="_blank" rel="noreferrer">Certificate</a>
+          </li>
+        </ol>
+      </section>
+
+      <section id="projects" class="section">
+        <p class="kicker reveal">Projects</p>
+        <h2 class="reveal">Featured projects</h2>
+        <p class="sub reveal">The two apps I spent the most time on.</p>
+        <div class="project-grid">
+          <article class="card reveal">
+            <p class="tag">AI · Interviews</p>
+            <h3>CodeSim</h3>
+            <p>Coding interview app. You write and run code in the browser. The review uses RAG, LangChain and the OpenAI API over the question data. Spring Security, PostgreSQL and Docker.</p>
+            <ul>
+              <li>Java</li><li>Python</li><li>Spring Boot</li><li>React</li><li>PostgreSQL</li>
+            </ul>
+            <a href="https://github.com/ishwarmalviya/CodeSim" target="_blank" rel="noreferrer">View code</a>
+          </article>
+          <article class="card reveal">
+            <p class="tag">AI · Commerce</p>
+            <h3>AI shopping platform</h3>
+            <p>Store with search, cart, orders, login and an admin dashboard. The agent returns a JSON action, and the backend checks it before the cart changes. Elasticsearch search plus a hybrid KNN recommendation path.</p>
+            <ul>
+              <li>Java</li><li>Python</li><li>React</li><li>Elasticsearch</li><li>Docker</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="education" class="section">
+        <p class="kicker reveal">Education</p>
+        <h2 class="reveal">Studies</h2>
+        <div class="edu-grid">
+          <article class="card reveal">
+            <h3>Master of Computer Applications</h3>
+            <p class="org">National Institute of Technology Agartala</p>
+            <p class="when">2024 – 2027 · Current CGPA 8.24</p>
+          </article>
+          <article class="card reveal">
+            <h3>B.Sc. Computer Science</h3>
+            <p class="org">Royal Institute of Management and Advanced Studies, Ratlam</p>
+            <p class="when">2021 – 2024 · CGPA 7.73</p>
+          </article>
+        </div>
+        <div class="certs">
+          <article class="card reveal">
+            <h3>Core Java</h3>
+            <p>Rites Academy</p>
+            <a href="https://drive.google.com/file/d/1PN9qnLwVi_6-55h6MYwJL9nnFI7RRhTS/view?usp=sharing" target="_blank" rel="noreferrer">View certificate</a>
+          </article>
+          <article class="card reveal">
+            <h3>Python Essentials 2</h3>
+            <p>Cisco Networking Academy</p>
+            <a href="https://drive.google.com/file/d/15JGBsqHpC-Rm_4dhXQ_Bv3FaraPlByiF/view?usp=drivesdk" target="_blank" rel="noreferrer">View certificate</a>
+          </article>
+          <article class="card reveal">
+            <h3>SIH internal hackathon</h3>
+            <p>Top 45 teams at NIT Agartala. 400+ LeetCode problems.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="section contact">
+        <p class="kicker reveal">Contact</p>
+        <h2 class="reveal">Let's build something</h2>
+        <p class="sub reveal">Mail me about an internship, a role, or a project. The form opens your email app.</p>
+        <div class="contact-grid">
+          <div class="reveal">
+            <a href="mailto:malviyaishwar682@gmail.com">malviyaishwar682@gmail.com</a>
+            <a href="tel:+918458801654">+91 84588 01654</a>
+            <a href="https://www.linkedin.com/in/ishwar-malviya-4b88b2324" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href="https://github.com/ishwarmalviya" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
+          <form class="contact-form card reveal">
+            <label>Name <input name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Your name" /></label>
+            <label>Email <input name="email" type="email" autocomplete="email" required maxlength="120" placeholder="you@example.com" /></label>
+            <label>Message <textarea name="message" rows="5" required maxlength="2000" placeholder="Hi Ishwar, I'd like to talk about..."></textarea></label>
+            <button class="btn solid" type="submit">Open in email</button>
             <p class="form-status" role="status"></p>
           </form>
-          <p class="fine">© <span data-year>2026</span> Ishwar Malviya</p>
         </div>
-      </footer>
+      </section>
     </main>
+
+    <footer class="footer">
+      <p>© <span data-year>2026</span> Ishwar Malviya · MCA, NIT Agartala</p>
+      <button class="to-top" type="button" aria-label="Back to top">↑</button>
+    </footer>
     <script src="main.js"></script>
   </body>
 </html>
