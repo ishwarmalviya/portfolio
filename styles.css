@@ -24,7 +24,7 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 
 body {
   margin: 0;
@@ -32,6 +32,7 @@ body {
   color: var(--text);
   font-family: "Space Grotesk", sans-serif;
   line-height: 1.6;
+  overflow-x: clip;
 }
 
 a { color: inherit; }
@@ -93,7 +94,7 @@ a { color: inherit; }
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 0.85rem 4vw;
+  padding: 0.85rem max(4vw, env(safe-area-inset-right)) 0.85rem max(4vw, env(safe-area-inset-left));
   background: var(--nav);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--line);
@@ -171,12 +172,14 @@ a { color: inherit; }
 .hero {
   position: relative;
   z-index: 1;
-  min-height: calc(100vh - 70px);
+  min-height: calc(100svh - 70px);
+  min-width: 0;
   display: grid;
   align-content: center;
   justify-items: center;
   text-align: center;
-  padding: 4rem 1.2rem 5rem;
+  padding: 3.2rem max(1.1rem, env(safe-area-inset-right)) 4.6rem max(1.1rem, env(safe-area-inset-left));
+  overflow-x: clip;
 }
 
 .rise { animation: rise 0.85s ease both; }
@@ -206,15 +209,23 @@ a { color: inherit; }
 }
 
 .name {
-  margin: 1rem 0 0.4rem;
+  margin: 0.85rem 0 0.35rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   font-family: Syne, sans-serif;
   font-weight: 800;
-  font-size: clamp(3.4rem, 10vw, 7.2rem);
-  line-height: 0.9;
-  letter-spacing: 0.04em;
+  font-size: min(7.2rem, calc((100vw - 2.4rem) / 8));
+  line-height: 0.98;
+  letter-spacing: 0.01em;
 }
 
-.line { display: block; overflow: hidden; }
+.line {
+  display: block;
+  overflow: hidden;
+  line-height: 1.14;
+  white-space: nowrap;
+}
 
 .char {
   display: inline-block;
@@ -231,6 +242,8 @@ a { color: inherit; }
   max-width: 40rem;
   color: var(--muted);
 }
+
+.lead { margin-inline: auto; }
 
 .hero-actions, .socials {
   display: flex;
@@ -309,8 +322,9 @@ a { color: inherit; }
 h2 {
   margin: 0.3rem 0 0.8rem;
   font-family: Syne, sans-serif;
-  font-size: clamp(2rem, 4vw, 3.3rem);
-  line-height: 1.05;
+  font-size: clamp(1.75rem, 4.4vw, 3.3rem);
+  line-height: 1.12;
+  overflow-wrap: break-word;
 }
 
 .grad {
@@ -446,7 +460,10 @@ h2 {
 }
 
 .contact-grid > div { display: grid; gap: 0.55rem; align-content: start; }
-.contact-grid > div a { text-decoration: none; }
+.contact-grid > div a {
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
 
 .contact-form { display: grid; gap: 0.75rem; }
 .contact-form label { display: grid; gap: 0.3rem; font-size: 0.9rem; color: var(--muted); }
@@ -468,11 +485,14 @@ h2 {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.8rem;
   width: min(1080px, calc(100% - 2rem));
   margin: 0 auto;
-  padding: 1rem 0 2rem;
+  padding: 1rem 0 max(2rem, env(safe-area-inset-bottom));
   color: var(--muted);
 }
+
+.footer p { margin: 0; }
 
 .to-top {
   width: 42px;
@@ -539,15 +559,38 @@ h2 {
     left: 0;
     right: 0;
     margin: 0;
-    padding: 0.8rem 1.2rem 1rem;
+    padding: 0.4rem 1.1rem 1rem;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    gap: 0.15rem;
     background: var(--bg);
     border-bottom: 1px solid var(--line);
   }
   .menu.open { display: flex; }
+  .menu a, .menu .chip {
+    padding: 0.7rem 0.15rem;
+    font-size: 1.05rem;
+  }
+  .menu .chip { align-self: flex-start; margin-top: 0.3rem; }
+  .theme { align-self: flex-start; }
+  .hero { min-height: auto; padding-top: 2.4rem; padding-bottom: 4.2rem; }
+  .name { letter-spacing: 0; font-size: min(4.6rem, calc((100vw - 1.8rem) / 8)); }
+  .role { font-size: 0.95rem; }
+  .lead { font-size: 1.02rem; }
+  .hero-actions { width: 100%; max-width: 24rem; }
+  .hero-actions .btn { white-space: nowrap; padding-inline: 0.9rem; }
+  .section { width: min(1080px, calc(100% - 1.5rem)); padding: 3rem 0; }
   .about-grid, .project-grid, .edu-grid, .certs, .contact-grid { grid-template-columns: 1fr; }
-  .photo { max-width: 280px; }
+  .photo { max-width: 280px; margin-inline: auto; }
+  .timeline li { padding-left: 1.5rem; }
+  .contact-form button { width: 100%; }
+  .footer { flex-wrap: wrap; }
+}
+
+@media (max-width: 380px) {
+  .brand { font-size: 0.95rem; }
+  .pill { font-size: 0.78rem; padding-inline: 0.6rem; }
+  .name { font-size: min(3.5rem, calc((100vw - 1.4rem) / 8.35)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
